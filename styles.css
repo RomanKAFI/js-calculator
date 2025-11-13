@@ -1,0 +1,108 @@
+/* --- Base / Reset --- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font: 16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f7f7f7;
+  color: #111;
+}
+
+/* --- Calculator Shell --- */
+.calc {
+  width: 320px;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.08);
+}
+
+.header {
+  font-weight: 600;
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+/* --- Display & Error --- */
+.screen {
+  height: 56px;
+  border-radius: 8px;
+  background: #333333;
+  color: rgb(200, 200, 200);
+  font-size: 24px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: auto; /* long expressions scroll horizontally */
+}
+
+.error {
+  min-height: 20px;
+  margin: 6px 2px 8px;
+  font-size: 13px;
+  color: #c0392b;
+}
+
+/* --- Keypad Grid --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+/* --- Buttons --- */
+button {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  background: #eeeeee;
+  transition: transform .03s ease, filter .15s ease, background .15s ease;
+  user-select: none;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:hover {
+  filter: brightness(0.98);
+}
+
+/* Operator buttons: + - * / */
+button.operator {
+  background: #d7ecff;
+}
+
+/* Equals button: span two columns */
+button.equals {
+  background: #baf3ba;
+  grid-column: span 2;
+  font-weight: 600;
+}
+
+/* Clear button */
+button.clear {
+  background: #ffd6d6;
+  font-weight: 600;
+}
+
+/* Optional: make decimal and backspace slightly distinct (still neutral) */
+button:where(:not(.operator):not(.equals):not(.clear))[data-key="."] {
+  background: #f0f0f0;
+}
+
+/* Accessibility: focus outlines */
+button:focus-visible {
+  outline: 2px solid #2684ff;
+  outline-offset: 2px;
+}
