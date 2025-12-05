@@ -44,10 +44,3 @@ Add advanced operations (%, √, x², parentheses)
 Implement memory buttons (M+, M-, MR, MC)
 Add history and dark mode
 
-
-GRADING REQUARMENTS
-
-No syntax errors
-Runs as expected
-Includes error validation
-Uses conditionals and repetition
